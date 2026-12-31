@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soạn bài đăng</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Soạn bài đăng">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  body { margin:0; min-height:100vh; min-height:100dvh; box-sizing:border-box; padding:24px; background:#fff; color:#1e2433;
+    font:16px/1.5 Roboto, "Segoe UI", -apple-system, Arial, sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  img { width:104px; height:104px; margin-bottom:16px; }
+  h1 { font-size:24px; line-height:1.2; margin:0 0 8px; }
+  p { margin:0 0 20px; max-width:320px; color:#5b6477; }
+  a, button { display:block; box-sizing:border-box; width:100%; max-width:300px; min-height:50px; line-height:48px; border-radius:25px; font-family:inherit;
+    font-size:16px; font-weight:600; text-decoration:none; cursor:pointer; margin-bottom:12px; background:#0050e6; color:#fff; border:1px solid #0050e6; }
+  button { background:#fff; color:#1e2433; border-color:#cfd5e1; }
+  a:focus-visible, button:focus-visible { outline:3px solid #1e2433; outline-offset:2px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<img src="icon-192.png" alt="">
+<h1>Soạn bài đăng</h1>
+<p id="chu">Chạm nút dưới để mở app.</p>
+<a id="mo" href="https://claude.ai/artifact/AifZZJmZJErPb4nx4QDy18">Mở app</a>
+<button id="cai" type="button" hidden>Cài lên màn hình chính</button>
+<script>
+{
+  const $ = i => document.getElementById(i), mo = $('mo').href;
+  const daCai = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let hoi = null;
+  if (daCai) {
+    // Mở từ biểu tượng thì vào thẳng app; bấm quay lại thì dừng ở trang này, không bị đẩy vào lần nữa.
+    let roi = false;
+    try { roi = sessionStorage.getItem('roi') === '1'; sessionStorage.setItem('roi', '1'); } catch (e) {}
+    if (!roi) location.href = mo;
+  } else {
+    $('chu').textContent = /iPhone|iPad/.test(navigator.userAgent)
+      ? 'Để cài: bấm Chia sẻ, rồi chọn Thêm vào MH chính.'
+      : 'Để cài: bấm nút Cài bên dưới (nếu có), hoặc mở menu ⋮ của Chrome rồi chọn Thêm vào màn hình chính.';
+  }
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); hoi = e; $('cai').hidden = false; });
+  addEventListener('appinstalled', () => { $('cai').hidden = true; $('chu').textContent = 'Đã cài. Mở app từ biểu tượng trên màn hình chính.'; });
+  $('cai').onclick = () => { if (hoi) { hoi.prompt(); hoi = null; $('cai').hidden = true; } };
+}
+</script>
+</body>
+</html>
